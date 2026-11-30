@@ -1,15 +1,15 @@
-## Incidencia
-<!-- Clave de Jira, por ejemplo NR-19. Con la clave en el título del PR, el PR aparece en Jira. -->
+## Issue
+<!-- Jira key, e.g. NR-19. With the key in the PR title, the PR shows up in Jira. -->
 NR-
 
-## Qué cambia
-<!-- Resumen breve. El detalle está en los criterios de aceptación de la incidencia. -->
+## What changes
+<!-- Short summary. The details are in the issue's acceptance criteria. -->
 
-## Definición de Terminado
-- [ ] Cumple todos los criterios de aceptación de la incidencia.
-- [ ] Cada criterio tiene un test automático, y todos los tests pasan.
-- [ ] `npm run typecheck` pasa sin errores.
-- [ ] `npm audit --audit-level=high` no reporta vulnerabilidades altas ni críticas.
-- [ ] Si toca el frontend: verificado en todos los breakpoints (320 a 1920 px).
-- [ ] Especificación y documentación actualizadas en este mismo PR.
-- [ ] No se suben secretos (`.env`, claves, contraseñas).
+## Definition of Done
+- [ ] Meets all acceptance criteria of the issue.
+- [ ] Each criterion has an automated test, and all tests pass.
+- [ ] `npm run typecheck` passes.
+- [ ] `npm audit --audit-level=high` reports no high or critical vulnerabilities.
+- [ ] If it touches the frontend: checked at all breakpoints (320 to 1920 px).
+- [ ] Spec and docs updated in this same PR.
+- [ ] No secrets committed (`.env`, keys, passwords).
