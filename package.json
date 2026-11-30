@@ -7,7 +7,9 @@
     "test:watch": "vitest",
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json"
+    "dev:admin": "vite --config panel/vite.config.mts",
+    "build:admin": "vite build --config panel/vite.config.mts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json && tsc -p panel"
   },
   "repository": {
     "type": "git",
@@ -26,7 +28,10 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.3.0",
     "esbuild": "^0.28.1",
     "mongodb-memory-server": "^11.4.0",
     "sharp": "^0.35.3",
@@ -37,6 +42,8 @@
   "dependencies": {
     "express": "^5.3.0",
     "mongoose": "^9.13.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "serverless-http": "^4.0.0"
   }
 }

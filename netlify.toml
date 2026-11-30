@@ -12,3 +12,14 @@ status = 200
   framework = "#static"
   publish = "."
   port = 8888
+
+
+  [build]
+  command = "npm run build:admin"
+  publish = "."
+
+# El panel es una sola página: cualquier ruta de /admin la resuelve React
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
