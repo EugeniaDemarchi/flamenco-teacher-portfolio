@@ -9,7 +9,7 @@
 | **Sitio** | [nataliariopedre.com](https://nataliariopedre.com) |
 | **Tablero** | [Jira · proyecto NR](https://demarchieugenia23.atlassian.net/jira/software/projects/NR/boards/1) |
 | **Especificación** | [`docs/especificacion-api.md`](especificacion-api.md) |
-| **Versión del plan** | 1.5 · 24/11/2026 |
+| **Versión del plan** | 1.6 · 30/11/2026 |
 
 > Documento vivo, versionado junto al código (docs-as-code). Enlaza a Jira y a la
 > especificación en lugar de copiarlas, para que no haya dos versiones de lo mismo.
@@ -120,6 +120,7 @@ Probabilidad e impacto: Baja / Media / Alta.
 | R10 | El dominio `nataliariopedre.com` vence: está registrado en la cuenta de GoDaddy de la desarrolladora y pagado por un año | Media | Alto | Transferir el dominio a una cuenta de Natalia con renovación automática antes del cierre (NR-40) · recordatorio un mes antes del vencimiento |
 | R11 | El posicionamiento depende de factores externos (algoritmo de Google, competencia, enlaces) y tarda meses | Alta | Medio | Metas por tipo de búsqueda y plazos realistas · medición con Search Console · Google Business Profile para las búsquedas locales |
 | R12 | Disponibilidad reducida por compromisos académicos (exámenes y cierre de cursada de la Tecnicatura) | Alta | Alto | Revisar el calendario académico antes de cada planificación · comprometer puntos según las horas reales disponibles · si una semana no se puede avanzar, dejarlo registrado en la tarea en curso |
+| R13 | Curva de aprendizaje de React en el panel (CR-04): las pantallas llevan más horas de lo estimado | Media | Medio | El prototipo y las decisiones de UX ya están validados · se empieza por la pantalla más simple (login) y se sube la dificultad de a una · se compara el estimado con el real en cada historia y se recalibra |
 | R9 | Deuda técnica planificada: `render-shows.ts`, `contacto.ts` y `render-obras.ts` todavía no siguen las convenciones del proyecto; podría quedar sin resolver si se aprieta el cronograma | Media | Bajo | Refactor incluido como criterio de aceptación en NR-21, NR-28 y NR-30: por la DoD, esas historias no se cierran sin él. Se pospone a propósito, porque esos archivos se reescriben al conectarse con la API |
 
 ### Supuestos
@@ -145,7 +146,11 @@ puede pasar a un plan pago, hay que reducir el consumo o migrar de proveedor.
 
 - **Técnica:** puntos de historia con escala Fibonacci (1, 2, 3, 5, 8), por comparación
   entre historias. Una historia de 8 o más se divide antes de entrar a un sprint.
-- **Tamaño del MVP:** **116 puntos** en 9 épicas (fase 2 sin estimar, fuera de alcance). Pasó de 96 a 106 con CR-01 (posicionamiento), a 107 con CR-02 (contrato al inicio) y a 116 con CR-03 (seguridad).
+- **Tamaño del MVP:** **116 puntos** en 9 épicas (fase 2 sin estimar, fuera de alcance). Pasó de 96 a 106 con CR-01 (posicionamiento), a 107 con CR-02 (contrato al inicio) a 116 con CR-03 (seguridad) y a 119 con CR-04 (base del panel en React).
+- **Capacidad (desde el 30/11/2026):** diciembre, 4 h fijas en 20 días (80 h); enero,
+  15 días de vacaciones (unas 40 h); desde febrero, 4 h por día hábil (unas 40 h por
+  sprint). Se descuentan la búsqueda laboral y los días con los hijos en casa. Se revisa
+  en cada planning y se compromete sobre 3 h por día, con la cuarta como margen.
 - **Velocidad inicial supuesta:** 16 puntos por sprint. Al no haber historial, es un
   supuesto que se recalibra con la velocidad real de cada sprint (ver sección 8).
 - **PERT sobre la tarea más incierta**, el login seguro (NR-2), por ser la primera vez
@@ -175,7 +180,7 @@ puede pasar a un plan pago, hay que reducir el consumo o migrar de proveedor.
 | ID | Hito | Fecha |
 |---|---|---|
 | H1 | API de Obras con el 100 % de sus escenarios de aceptación automatizados y en verde, y especificación validada por Natalia | 20/11/2026 |
-| H2 | Contrato de servicio firmado por ambas partes, revisado por un abogado | 04/12/2026 |
+| H2 | Contrato de servicio firmado por ambas partes (enviado a Natalia el 27/11; lo revisa después del 15/12) | 04/12/2026 · se reprograma al cierre del Sprint 2 |
 | H3 | Obras gestionables de punta a punta con escritura protegida por login, y SEO técnico publicado | 04/12/2026 |
 | H4 | Clases y Shows servidos desde la API, con tests en verde | 01/01/2027 |
 | H5 | Formspree dado de baja; 0 mensajes perdidos en las pruebas | 15/01/2027 |
@@ -274,10 +279,17 @@ flowchart LR
 | Secretos | Solo en `.env` (fuera de Git) y en variables de entorno de Netlify; `.env.example` versionado |
 
 ### Uso de IA
-Se usa IA como asistente para revisar código, redactar borradores de especificación y de
-historias, y detectar ambigüedades. Toda salida se valida antes de incorporarla: la IA
-aporta borradores y patrones; las decisiones, el contexto y la responsabilidad son de la
-responsable del proyecto.
+Desde el 30/11/2026 (CR-04), el trabajo se reparte así:
+
+| Área | Quién escribe | Rol de la responsable |
+|---|---|---|
+| Backend | La IA, siguiendo el patrón de capas y TDD establecido en NR-16 y NR-19 | Revisa el diff archivo por archivo, corre tests y typecheck, pide explicación de lo que no entiende; hace commit, PR y merge |
+| Panel (React) | La responsable | La IA explica conceptos, da el modelo del primer componente de cada tipo y revisa |
+| Gestión, especificación y decisiones con la clienta | La responsable | La IA aporta borradores y detecta ambigüedades |
+
+**Criterio:** la responsable tiene que poder explicar cualquier archivo del repositorio.
+Toda salida se valida antes de incorporarla: las decisiones, el contexto y la
+responsabilidad son de la responsable del proyecto.
 
 ---
 
@@ -305,7 +317,7 @@ responsable del proyecto.
 | Sprint | Objetivo cumplido | Comprometido | Terminado | Estado | Retrospectiva: una mejora |
 |---|---|---|---|---|---|
 | 1 | No | 17 | 2 | 🔴 | Planificar según la capacidad real y el calendario personal, no según lo deseado |
-| 2 | — | 10 | — | — | — |
+| 2 | — | 10 (+6 a mitad de sprint) | — | 🟡 a mitad de sprint | — |
 
 #### Sprint 1 (06/11 – 20/11) · retrospectiva
 
@@ -329,6 +341,25 @@ responsable del proyecto.
   Al cerrar el Sprint 2 se recalcula el plan de releases con la velocidad real;
   si el go-live del 26/02/2027 deja de ser alcanzable, se registra como CR-04 y se
   acuerda con Natalia.
+
+#### Sprint 2 (24/11 – 08/12) · control de mitad de sprint (30/11)
+
+- **Alcance:** 10 puntos en el planning. Entran a mitad de sprint NR-19 (3), porque
+  NR-15, NR-17, NR-50 y NR-57 quedaron bloqueadas hasta la revisión de Natalia
+  (después del 15/12), y NR-60 (3), por CR-04. NR-58 y NR-59 son trabajo de proceso
+  no planificado, sin puntos.
+- **Terminado:** 6 puntos (NR-16 y NR-19), más NR-58.
+- **Bloqueado:** 7 puntos (NR-15, NR-17, NR-50 y NR-57), a la espera de Natalia: el
+  acuerdo, el video del panel y las instrucciones de las cuentas se enviaron el 27/11.
+  Se arrastran al Sprint 3.
+- **Estimado vs. real:** NR-19 se estimó en 8 h y llevó 2 h 20 min. La conexión y el
+  modelo resultaron más simples de lo previsto y parte del setup ya estaba hecho en
+  NR-16. Las próximas historias de backend se estiman más bajo.
+- **Acciones de la retrospectiva del Sprint 1:** cumplidas. Commit al final de cada
+  sesión, Jira operado por la responsable con horas registradas y este control.
+- **Estado: 🟡.** El trabajo que depende de la responsable avanza; el objetivo del
+  sprint (contrato firmado) depende de Natalia y no se cumple en este sprint.
+- **Decisión:** CR-04, cambio en la forma de trabajo (ver Registro de solicitudes de cambio).
 
 ---
 
@@ -368,6 +399,7 @@ Detallado en la incidencia NR-41:
 | CR-01 | 06/11/2026 | Posicionar el sitio en Google para búsquedas de flamenco en Buenos Aires | +10 puntos (épica NR-44) · +1 sprint · cierre del 12/02 al 26/02/2027 · nuevo costo: dominio anual | Aprobada |
 | CR-02 | 06/11/2026 | Firmar el contrato de servicio al inicio y no al cierre, como línea base del alcance y protección ante incidentes de seguridad de terceros | Contrato separado del traspaso (NR-50, 2 puntos; NR-40 baja a 1) · +1 punto · Search Console pasa del sprint 2 al 3 · sin cambio de fechas | Aprobada |
 | CR-03 | 06/11/2026 | Aplicar buenas prácticas de seguridad como cobertura ante ataques y usurpación, y como evidencia de debida diligencia | +9 puntos (NR-51 a NR-56) · +1 sprint · go-live del 12/02 al 26/02 y cierre del 26/02 al 12/03/2027 | Aprobada |
+| CR-04 | 30/11/2026 | Cambiar la forma de trabajo según los objetivos profesionales de la responsable (frontend y gestión): backend escrito con asistencia de IA y revisado por la responsable; panel de administración en React + TypeScript (Vite), como app aparte en `admin/` publicada en `/admin` | Backend: menos horas por historia. Panel: curva de aprendizaje de React (R13) y +3 puntos (NR-60, base de la app). Sitio público sin cambios. Fechas: se recalculan al cierre del Sprint 2 (08/12) con la velocidad real, junto con el arrastre de lo bloqueado | Aprobada |
 
 ## Historial de cambios
 | Versión | Fecha | Cambio |
@@ -378,3 +410,4 @@ Detallado en la incidencia NR-41:
 | 1.3 | 06/11/2026 | CR-02: contrato firmado al inicio (hito H2), traspaso de cuentas al cierre |
 | 1.4 | 06/11/2026 | CR-03: medidas de seguridad (RNF-08, R7 ampliado, hito H7), plan de 9 sprints con go-live el 26/02 y cierre el 12/03/2027 |
 | 1.5 | 24/11/2026 | Retrospectiva del Sprint 1, riesgo R12 (disponibilidad por compromisos académicos) y compromiso del Sprint 2 |
+| 1.6 | 30/11/2026 | Control de mitad del Sprint 2 · CR-04: backend asistido por IA y panel en React · riesgo R13 · nuevo uso de IA · hito H2 actualizado (sin revisión de abogado) |
