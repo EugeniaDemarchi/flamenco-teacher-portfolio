@@ -9,7 +9,7 @@
 | **Sitio** | [nataliariopedre.com](https://nataliariopedre.com) |
 | **Tablero** | [Jira · proyecto NR](https://demarchieugenia23.atlassian.net/jira/software/projects/NR/boards/1) |
 | **Especificación** | [`docs/especificacion-api.md`](especificacion-api.md) |
-| **Versión del plan** | 1.6 · 30/11/2026 |
+| **Versión del plan** | 1.7 · 10/12/2026 |
 
 > Documento vivo, versionado junto al código (docs-as-code). Enlaza a Jira y a la
 > especificación en lugar de copiarlas, para que no haya dos versiones de lo mismo.
@@ -26,11 +26,11 @@ y que su sitio sea encontrado por quienes buscan flamenco en Buenos Aires.
 ### Objetivos específicos (SMART)
 | ID | Objetivo | Medida | Fecha |
 |---|---|---|---|
-| OE-1 | Natalia crea, edita y borra obras, clases y shows desde el panel | 100 % de los criterios de aceptación de las historias del panel aprobados en UAT | 12/03/2027 |
+| OE-1 | Natalia crea, edita y borra obras, clases y shows desde el panel | 100 % de los criterios de aceptación de las historias del panel aprobados en UAT | 30/03/2027 |
 | OE-2 | Los mensajes de contacto quedan registrados en la base del proyecto | 0 mensajes perdidos en las pruebas de aceptación; Formspree dado de baja | 15/01/2027 |
-| OE-3 | La API es confiable y mantenible | 100 % de los endpoints con tests automáticos que cubren sus criterios de aceptación | 12/03/2027 |
-| OE-4 | El sitio mantiene su calidad actual | Lighthouse mobile ≥ 90 en Performance y ≥ 95 en Accesibilidad, Buenas prácticas y SEO en todas las páginas | 12/03/2027 |
-| OE-5 | Costo de infraestructura cero, de forma permanente | Toda la infraestructura dentro de planes gratuitos; consumo de cada proveedor por debajo del 70 % de su límite, revisado una vez por mes. Única excepción: el dominio (ver restricciones) | Desde el go-live (26/02/2027) y en adelante |
+| OE-3 | La API es confiable y mantenible | 100 % de los endpoints con tests automáticos que cubren sus criterios de aceptación | 30/03/2027 |
+| OE-4 | El sitio mantiene su calidad actual | Lighthouse mobile ≥ 90 en Performance y ≥ 95 en Accesibilidad, Buenas prácticas y SEO en todas las páginas | 30/03/2027 |
+| OE-5 | Costo de infraestructura cero, de forma permanente | Toda la infraestructura dentro de planes gratuitos; consumo de cada proveedor por debajo del 70 % de su límite, revisado una vez por mes. Única excepción: el dominio (ver restricciones) | Desde el go-live (16/03/2027) y en adelante |
 | OE-6 | El sitio aparece cuando se busca a Natalia o flamenco en Buenos Aires | Según Google Search Console: 1.ª posición para "Natalia Riopedre"; primera página para "bailaora de flamenco Buenos Aires" y para "clases de flamenco" + barrio de cada sede | Marca: 31/12/2026 · búsquedas genéricas: 30/06/2027 |
 
 ### Inclusiones y exclusiones
@@ -116,7 +116,7 @@ Probabilidad e impacto: Baja / Media / Alta.
 | R5 | Baja disponibilidad de Natalia para validar | Media | Medio | Validaciones cortas y agendadas al cierre de cada sprint · preguntas por escrito con opciones |
 | R6 | Natalia no logra usar el panel sola (contradice la restricción de cero mantenimiento) | Media | Alto | UAT con ella como usuaria real · manual paso a paso con capturas · recuperación de contraseña |
 | R7 | Ataque o usurpación: acceso no autorizado al panel, robo de una cuenta o secuestro del dominio | Baja | Alto | Endpoints protegidos y testeados · doble factor y bloqueo del dominio · cabeceras de seguridad · backups · registro de actividad · revisión OWASP documentada en `docs/seguridad.md` (evidencia de debida diligencia) · cláusula de responsabilidad en el contrato (NR-50) |
-| R8 | Feriados de diciembre y enero reducen la capacidad | Alta | Bajo | Sprint 4 planificado con menos puntos |
+| R8 | Feriados de diciembre y enero reducen la capacidad | Alta | Bajo | Sprints 4 y 5 planificados con menos horas (fiestas y vacaciones, CR-05) |
 | R10 | El dominio `nataliariopedre.com` vence: está registrado en la cuenta de GoDaddy de la desarrolladora y pagado por un año | Media | Alto | Transferir el dominio a una cuenta de Natalia con renovación automática antes del cierre (NR-40) · recordatorio un mes antes del vencimiento |
 | R11 | El posicionamiento depende de factores externos (algoritmo de Google, competencia, enlaces) y tarda meses | Alta | Medio | Metas por tipo de búsqueda y plazos realistas · medición con Search Console · Google Business Profile para las búsquedas locales |
 | R12 | Disponibilidad reducida por compromisos académicos (exámenes y cierre de cursada de la Tecnicatura) | Alta | Alto | Revisar el calendario académico antes de cada planificación · comprometer puntos según las horas reales disponibles · si una semana no se puede avanzar, dejarlo registrado en la tarea en curso |
@@ -146,13 +146,18 @@ puede pasar a un plan pago, hay que reducir el consumo o migrar de proveedor.
 
 - **Técnica:** puntos de historia con escala Fibonacci (1, 2, 3, 5, 8), por comparación
   entre historias. Una historia de 8 o más se divide antes de entrar a un sprint.
-- **Tamaño del MVP:** **116 puntos** en 9 épicas (fase 2 sin estimar, fuera de alcance). Pasó de 96 a 106 con CR-01 (posicionamiento), a 107 con CR-02 (contrato al inicio) a 116 con CR-03 (seguridad) y a 119 con CR-04 (base del panel en React).
-- **Capacidad (desde el 30/11/2026):** diciembre, 4 h fijas en 20 días (80 h); enero,
-  15 días de vacaciones (unas 40 h); desde febrero, 4 h por día hábil (unas 40 h por
-  sprint). Se descuentan la búsqueda laboral y los días con los hijos en casa. Se revisa
-  en cada planning y se compromete sobre 3 h por día, con la cuarta como margen.
+- **Tamaño del MVP:** **119 puntos** en 9 épicas (fase 2 sin estimar, fuera de alcance). Pasó de 96 a 106 con CR-01 (posicionamiento), a 107 con CR-02 (contrato al inicio) a 116 con CR-03 (seguridad) y a 119 con CR-04 (base del panel en React).
+- **Capacidad (actualizada con CR-05, 10/12/2026):** Sprint 3, 10 a 20 h; fiestas, unas
+  10 h; enero, 15 días de vacaciones (unas 5 h en el Sprint 5); desde febrero, 4 h por
+  día hábil (unas 40 h por sprint). Se descuentan la facultad, la búsqueda laboral y los
+  días con los hijos en casa. Se revisa en cada planning y se compromete sobre el mínimo
+  del rango. *(La estimación del 30/11, 80 h en diciembre, no se cumplió: ver retrospectiva
+  del Sprint 2.)*
 - **Velocidad inicial supuesta:** 16 puntos por sprint. Al no haber historial, es un
   supuesto que se recalibra con la velocidad real de cada sprint (ver sección 8).
+- **Velocidad real:** Sprint 1, 2 puntos (exámenes); Sprint 2, 14 puntos en unas 12 h,
+  con CR-04. Referencia actual: alrededor de 1 punto por hora en backend asistido por IA;
+  React todavía sin datos.
 - **PERT sobre la tarea más incierta**, el login seguro (NR-2), por ser la primera vez
   que se implementa autenticación con JWT:
   O = 2 días · M = 4 días · P = 8 días → **E = (2 + 4·4 + 8) / 6 = 4,3 días**.
@@ -164,65 +169,68 @@ puede pasar a un plan pago, hay que reducir el consumo o migrar de proveedor.
 ## 6. Planificación
 
 ### Plan de releases
-| Sprint | Fechas | Objetivo del sprint | Puntos |
+Replanificado con CR-05 (10/12/2026) según la velocidad y la capacidad reales. Desde el
+Sprint 3 se planifica por horas disponibles; los puntos se comprometen en cada planning.
+
+| Sprint | Fechas | Objetivo del sprint | Puntos · capacidad |
 |---|---|---|---|
-| 1 | 06/11 – 20/11 | La API de Obras funciona en local, con tests, sobre una especificación completa; cuentas protegidas con doble factor | 17 |
-| 2 | 20/11 – 04/12 | Contrato firmado; Obras completo (sitio, imágenes y login) y bases técnicas de SEO publicadas | 17 |
-| 3 | 04/12 – 18/12 | Autenticación completa, módulo de Clases y alta en Search Console | 16 |
-| 4 | 18/12 – 01/01 | Módulo de Shows con sus eventos visibles en Google; auditoría de dependencias (capacidad reducida por feriados) | 13 |
-| 5 | 01/01 – 15/01 | Contacto propio, pantalla de login del panel, datos estructurados y backups de la base | 15 |
-| 6 | 15/01 – 29/01 | Formularios del panel para Obras, Clases y Shows | 15 |
-| 7 | 29/01 – 12/02 | Seguridad y documentación técnica: registro de actividad, cabeceras, revisión OWASP, bandeja de mensajes, revisión de contenidos | 12 |
-| 8 | 12/02 – 26/02 | Go-live: deploy a producción, manual de usuario y auditoría Lighthouse | 8 |
-| 9 | 26/02 – 12/03 | Cierre: traspaso del dominio y las cuentas, UAT y conformidad; el resto de la capacidad es margen para desvíos | 3 |
+| 1 | 06/11 – 20/11 | La API de Obras funciona en local, con tests, sobre una especificación completa; cuentas protegidas con doble factor | 17 comprometidos · 2 terminados |
+| 2 | 24/11 – 08/12 | Contrato y setup del backend; por CR-04, API de Obras (lectura), login y base del panel en React | 10 (+11) · 14 terminados |
+| 3 | 09/12 – 22/12 | Login del panel en React; alta, edición y baja de obras; revisión de Natalia (acuerdo, cuentas y especificación) | 8 (+7 de Natalia) · 10 a 20 h |
+| 4 | 23/12 – 05/01 | Fiestas, capacidad reducida: recuperación de contraseña, límite de intentos, imágenes de Obras y bases técnicas de SEO | ~10 h |
+| 5 | 06/01 – 19/01 | Vacaciones (15 días): alta en Search Console y pendientes de SEO | ~5 h |
+| 6 | 20/01 – 02/02 | Clases y Shows en la API, y el sitio leyendo sus contenidos de la API | ~40 h |
+| 7 | 03/02 – 16/02 | Panel en React: formularios de Obras, Clases y Shows | ~40 h |
+| 8 | 17/02 – 02/03 | Contacto propio y bandeja de mensajes, registro de actividad y backups | ~40 h |
+| 9 | 03/03 – 16/03 | Cabeceras de seguridad, auditoría de dependencias, revisión OWASP, Lighthouse y manual de usuario. **Go-live el 16/03** | ~40 h |
+| 10 | 17/03 – 30/03 | Cierre: traspaso del dominio y las cuentas, UAT y conformidad; el resto de la capacidad es margen para desvíos | ~40 h |
 
 ### Hitos (SMART)
 | ID | Hito | Fecha |
 |---|---|---|
-| H1 | API de Obras con el 100 % de sus escenarios de aceptación automatizados y en verde, y especificación validada por Natalia | 20/11/2026 |
-| H2 | Contrato de servicio firmado por ambas partes (enviado a Natalia el 27/11; lo revisa después del 15/12) | 04/12/2026 · se reprograma al cierre del Sprint 2 |
-| H3 | Obras gestionables de punta a punta con escritura protegida por login, y SEO técnico publicado | 04/12/2026 |
-| H4 | Clases y Shows servidos desde la API, con tests en verde | 01/01/2027 |
-| H5 | Formspree dado de baja; 0 mensajes perdidos en las pruebas | 15/01/2027 |
-| H6 | Panel completo usable desde el celular | 29/01/2027 |
-| H7 | Revisión OWASP Top 10 sin hallazgos críticos ni altos abiertos, documentada en `docs/seguridad.md` | 12/02/2027 |
-| H8 | Go-live: sitio con backend en producción y manual de usuario entregado | 26/02/2027 |
-| H9 | Acta de conformidad firmada por Natalia, dominio y cuentas traspasados (cierre) | 12/03/2027 |
+| H1 | API de Obras con el 100 % de sus escenarios de aceptación automatizados y en verde, y especificación validada por Natalia | 20/11/2026 · API de lectura cumplida el 30/11; validación pendiente |
+| H2 | Contrato de servicio firmado por ambas partes (enviado a Natalia el 27/11; lo revisa después del 15/12) | 22/12/2026 · depende de Natalia |
+| H3 | Obras gestionables de punta a punta con escritura protegida por login, y SEO técnico publicado | 05/01/2027 |
+| H4 | Clases y Shows servidos desde la API, con tests en verde | 02/02/2027 |
+| H5 | Formspree dado de baja; 0 mensajes perdidos en las pruebas | 02/03/2027 |
+| H6 | Panel completo usable desde el celular | 02/03/2027 |
+| H7 | Revisión OWASP Top 10 sin hallazgos críticos ni altos abiertos, documentada en `docs/seguridad.md` | 16/03/2027 |
+| H8 | Go-live: sitio con backend en producción y manual de usuario entregado | 16/03/2027 |
+| H9 | Acta de conformidad firmada por Natalia, dominio y cuentas traspasados (cierre) | 30/03/2027 |
 
 ### Cronograma
 ```mermaid
 gantt
-  title Fase 2 · Web Natalia Riopedre
+  title Fase 2 · Web Natalia Riopedre (replanificado con CR-05)
   dateFormat YYYY-MM-DD
   axisFormat %d/%m
   section Sprints
-  S1 Spec y API de Obras       :s1, 2026-11-06, 14d
-  S2 Contrato, Obras y SEO     :s2, after s1, 14d
-  S3 Auth y Clases             :s3, after s2, 14d
-  S4 Shows                     :s4, after s3, 14d
-  S5 Contacto y panel I        :s5, after s4, 14d
-  S6 Panel II                  :s6, after s5, 14d
-  S7 Seguridad y docs          :s7, after s6, 14d
-  S8 Go-live                   :s8, after s7, 14d
-  S9 Cierre y margen           :s9, after s8, 14d
+  S1 Spec y API de Obras        :s1, 2026-11-06, 14d
+  S2 Contrato y setup           :s2, 2026-11-24, 15d
+  S3 Login del panel y Obras    :s3, 2026-12-09, 14d
+  S4 Recuperación e imágenes    :s4, after s3, 14d
+  S5 Vacaciones y SEO           :s5, after s4, 14d
+  S6 Clases y Shows             :s6, after s5, 14d
+  S7 Panel en React             :s7, after s6, 14d
+  S8 Contacto y mensajes        :s8, after s7, 14d
+  S9 Seguridad y go-live        :s9, after s8, 14d
+  S10 Cierre y margen           :s10, after s9, 14d
   section Hitos
-  H1 API de Obras testeada     :milestone, 2026-11-20, 0d
-  H2-H3 Contrato y Obras       :milestone, 2026-12-04, 0d
-  H4 Clases y Shows            :milestone, 2027-01-01, 0d
-  H5 Contacto propio           :milestone, 2027-01-15, 0d
-  H6 Panel completo            :milestone, 2027-01-29, 0d
-  H7 Revisión de seguridad     :milestone, 2027-02-12, 0d
-  H8 Go-live                   :milestone, 2027-02-26, 0d
-  H9 Conformidad y cierre      :milestone, 2027-03-12, 0d
+  H2 Contrato firmado           :milestone, 2026-12-22, 0d
+  H3 Obras de punta a punta     :milestone, 2027-01-05, 0d
+  H4 Clases y Shows             :milestone, 2027-02-02, 0d
+  H5-H6 Contacto y panel        :milestone, 2027-03-02, 0d
+  H7-H8 Seguridad y go-live     :milestone, 2027-03-16, 0d
+  H9 Conformidad y cierre       :milestone, 2027-03-30, 0d
 ```
 
 ### Camino crítico
 Contrato firmado → especificación → setup del backend → API de Obras → autenticación → panel de
 administración → revisión de seguridad → deploy → UAT. Cualquier atraso en esta cadena mueve la fecha de cierre.
 Contacto, SEO y la auditoría Lighthouse tienen holgura: pueden correrse dentro de su
-sprint sin afectar la entrega. El sprint 9 funciona como reserva para absorber desvíos.
+sprint sin afectar la entrega. El sprint 10 funciona como reserva para absorber desvíos.
 
-El SEO técnico se adelanta a propósito al sprint 2, aunque no esté en el camino crítico:
+El SEO técnico se adelanta a propósito (hito H3, sprints 4 y 5), aunque no esté en el camino crítico:
 Google tarda semanas o meses en indexar y posicionar, así que cuanto antes empiece, antes
 se cumple OE-6.
 
@@ -298,7 +306,7 @@ responsabilidad son de la responsable del proyecto.
 ### Indicadores (KPIs)
 | KPI | Qué mide | Fuente | Meta |
 |---|---|---|---|
-| Velocidad | Puntos terminados por sprint | Informe de velocidad de Jira | Estable (±20 %) a partir del sprint 3 |
+| Velocidad | Puntos terminados por sprint | Informe de velocidad de Jira | Estable (±20 %) a partir del sprint 6, después de las fiestas |
 | Burndown | Trabajo pendiente dentro del sprint | Jira | Sin desvíos sostenidos sobre la línea ideal |
 | Cycle time | Días desde *In Progress* hasta *Done* | Jira | ≤ 4 días por historia |
 | Cumplimiento del objetivo de sprint | Sprints que cumplen su objetivo | Registro de sprints | ≥ 80 % |
@@ -317,7 +325,8 @@ responsabilidad son de la responsable del proyecto.
 | Sprint | Objetivo cumplido | Comprometido | Terminado | Estado | Retrospectiva: una mejora |
 |---|---|---|---|---|---|
 | 1 | No | 17 | 2 | 🔴 | Planificar según la capacidad real y el calendario personal, no según lo deseado |
-| 2 | — | 10 (+6 a mitad de sprint) | — | 🟡 a mitad de sprint | — |
+| 2 | No | 10 (+11 a mitad de sprint) | 14 | 🟡 | Separar del objetivo del sprint lo que depende de la clienta |
+| 3 | — | 8 (+7 a la espera de Natalia) | — | — | — |
 
 #### Sprint 1 (06/11 – 20/11) · retrospectiva
 
@@ -361,6 +370,28 @@ responsabilidad son de la responsable del proyecto.
   sprint (contrato firmado) depende de Natalia y no se cumple en este sprint.
 - **Decisión:** CR-04, cambio en la forma de trabajo (ver Registro de solicitudes de cambio).
 
+#### Sprint 2 (24/11 – 08/12) · retrospectiva (10/12)
+
+- **Resultado:** 14 puntos terminados (NR-16, NR-19, NR-60 y NR-2), más NR-58 y NR-59,
+  contra 2 del Sprint 1. El objetivo (contrato firmado) no se cumplió: depende de
+  Natalia, que revisa después del 15/12. NR-15, NR-17, NR-50 y NR-57 pasan al Sprint 3.
+- **Salió bien:** CR-04 multiplicó la velocidad (NR-2: 5 puntos en 1 h 30 min); TDD
+  sostenido (28 tests en verde); control de mitad de sprint hecho; horas registradas
+  en cada historia; Deploy Preview revisado antes del merge en NR-19 y NR-2.
+- **No salió bien:** merge de NR-60 sin esperar el Deploy Preview (se verificó después,
+  en producción); del 01 al 08/12 no hubo avance (proyecto final de la Tecnicatura y
+  dos feriados) y no quedó registrado en Jira (R12 se materializó); NR-2 se programó
+  sobre la especificación de Auth, que sigue en la rama de NR-15 sin mergear.
+- **Estimado vs. real:** NR-19, 8 h → 2 h 20 min; NR-60, 4 h → 2 h; NR-2, 3 h → 1 h 30 min.
+  Las historias de backend asistido por IA se estiman a la mitad; React todavía no
+  tiene datos (R13).
+- **Acciones para el Sprint 3:** compromiso de 8 puntos para 10 a 20 h · lo que depende
+  de Natalia queda en el sprint pero fuera del cálculo de capacidad · si una semana no
+  hay avance, se anota en la historia en curso · no se hace merge sin el check de
+  Netlify en verde · el 15/12 se le piden a Natalia las cuentas antes de fin de año.
+- **Impacto en el cronograma:** el go-live del 26/02 ya no tiene margen. Se registra
+  CR-05.
+
 ---
 
 ## 9. Documentación y artefactos
@@ -400,6 +431,7 @@ Detallado en la incidencia NR-41:
 | CR-02 | 06/11/2026 | Firmar el contrato de servicio al inicio y no al cierre, como línea base del alcance y protección ante incidentes de seguridad de terceros | Contrato separado del traspaso (NR-50, 2 puntos; NR-40 baja a 1) · +1 punto · Search Console pasa del sprint 2 al 3 · sin cambio de fechas | Aprobada |
 | CR-03 | 06/11/2026 | Aplicar buenas prácticas de seguridad como cobertura ante ataques y usurpación, y como evidencia de debida diligencia | +9 puntos (NR-51 a NR-56) · +1 sprint · go-live del 12/02 al 26/02 y cierre del 26/02 al 12/03/2027 | Aprobada |
 | CR-04 | 30/11/2026 | Cambiar la forma de trabajo según los objetivos profesionales de la responsable (frontend y gestión): backend escrito con asistencia de IA y revisado por la responsable; panel de administración en React + TypeScript (Vite), como app aparte en `admin/` publicada en `/admin` | Backend: menos horas por historia. Panel: curva de aprendizaje de React (R13) y +3 puntos (NR-60, base de la app). Sitio público sin cambios. Fechas: se recalculan al cierre del Sprint 2 (08/12) con la velocidad real, junto con el arrastre de lo bloqueado | Aprobada |
+| CR-05 | 10/12/2026 | Replanificar con la velocidad y la capacidad reales: semanas sin avance por el proyecto final de la Tecnicatura y feriados, y capacidad de diciembre y enero menor a la prevista (10 a 20 h en el Sprint 3, fiestas y 15 días de vacaciones) | Sin cambio de alcance (119 puntos). Plan de 10 sprints: go-live del 26/02 al 16/03/2027 y cierre del 12/03 al 30/03/2027. El margen cubre el escenario pesimista de React (R13). Se le comunica a Natalia con el mail del 15/12 | Aprobada por la responsable; a comunicar a Natalia |
 
 ## Historial de cambios
 | Versión | Fecha | Cambio |
@@ -411,3 +443,4 @@ Detallado en la incidencia NR-41:
 | 1.4 | 06/11/2026 | CR-03: medidas de seguridad (RNF-08, R7 ampliado, hito H7), plan de 9 sprints con go-live el 26/02 y cierre el 12/03/2027 |
 | 1.5 | 24/11/2026 | Retrospectiva del Sprint 1, riesgo R12 (disponibilidad por compromisos académicos) y compromiso del Sprint 2 |
 | 1.6 | 30/11/2026 | Control de mitad del Sprint 2 · CR-04: backend asistido por IA y panel en React · riesgo R13 · nuevo uso de IA · hito H2 actualizado (sin revisión de abogado) |
+| 1.7 | 10/12/2026 | Retrospectiva del Sprint 2, compromiso del Sprint 3 y CR-05: plan de 10 sprints, go-live el 16/03 y cierre el 30/03/2027 |
