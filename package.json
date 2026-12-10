@@ -10,6 +10,7 @@
     "dev:admin": "vite --config panel/vite.config.mts",
     "build:admin": "vite build --config panel/vite.config.mts",
     "crear-admin": "tsx --env-file=.env server/scripts/crear-admin.ts",
+    "dev:db": "tsx server/scripts/base-de-desarrollo.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json && tsc -p panel"
   },
   "repository": {
