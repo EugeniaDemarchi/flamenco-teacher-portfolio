@@ -8,7 +8,7 @@ import { ObraModel } from "../models/obra.model";
 import { UsuarioModel } from "../models/usuario.model";
 import { hashearContrasena } from "../services/auth.service";
 
-const PUERTO = 27017;
+const PUERTO = 27018; // 27018 y no 27017, para no chocar con un MongoDB instalado en la compu
 const NOMBRE_BASE = "natalia-dev";
 const MAIL = "natalia@ejemplo.com";
 const CONTRASENA = "bailo bulerias los martes";

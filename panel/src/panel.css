@@ -4,19 +4,113 @@ body {
   font-family: var(--font-principal);
 }
 
+.cargando {
+  margin: 30vh auto;
+  text-align: center;
+}
+
+/* Login */
 .login {
-  max-width: 24rem;
-  margin: 15vh auto;
-  padding: 0 1rem;
+  max-width: 26rem;
+  margin: 12vh auto;
+  padding: 2.5rem 2rem;
+  /* Card con el mismo lenguaje que Contacto: borde sutil y halo claro sobre el fondo negro */
+  border: 1px solid rgba(209, 190, 187, 0.35); /* worn-silver translúcido */
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 30rem) {
+  .login {
+    margin: 8vh 1rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
+.login__titulo {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 400;
+  white-space: nowrap; /* "Panel de Natalia" en un solo renglón, también a 320 px */
 }
 
 .login__formulario {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  font-size: var(--fs-p-a); /* etiquetas y campos con el tamaño de texto destacado del sitio */
+}
+
+.login__formulario label {
+  margin-top: 0.5rem;
 }
 
 .login__formulario input {
-  padding: 0.6rem;
+  padding: 0.7rem;
   font: inherit;
+  min-width: 0; /* deja que el input se achique en pantallas de 320 px */
+}
+
+.campo-contrasena {
+  position: relative;
+  display: flex;
+}
+
+.campo-contrasena input {
+  flex: 1;
+  padding-right: 2.75rem; /* lugar para el ojito, que va adentro del campo */
+}
+
+.campo-contrasena__ojo {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 0.25rem;
+  color: var(--color-carbon-fiber);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.login__error {
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--color-hot-flamingo);
+  background: rgba(154, 63, 85, 0.35); /* velvet-wine translúcido: el texto claro mantiene buen contraste */
+}
+
+.login__formulario .btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+  font-size: var(--fs-p-a);
+}
+
+.login__olvide {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  color: var(--color-worn-silver);
+}
+
+/* Foco visible para usar el panel con teclado */
+.login__formulario :focus-visible,
+.inicio :focus-visible {
+  outline: 2px solid var(--color-candlelight-peach);
+  outline-offset: 2px;
+}
+
+/* Inicio */
+.inicio {
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.inicio__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
