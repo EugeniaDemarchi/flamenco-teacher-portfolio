@@ -167,6 +167,7 @@ Express on Netlify Functions. The code lives in `server/`, organised in layers:
 | `npm run typecheck`  | Type-checks the frontend, the backend and the admin panel |
 | `npm run dev:admin`  | Serves the admin panel at `localhost:5173/admin/` (needs `netlify dev` running) |
 | `npm run build:admin` | Builds the admin panel into `admin/` (Netlify runs it on every deploy) |
+| `npm run dev:db`     | Starts an in-memory MongoDB with a sample user and works, for local development |
 | `npm run crear-admin` | Creates the single admin user, without a password (reads `MONGODB_URI` from `.env`) |
 
 The API specification (in Spanish) is in [`docs/especificacion-api.md`](docs/especificacion-api.md).

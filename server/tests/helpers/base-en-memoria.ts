@@ -5,7 +5,7 @@ import {
   desconectarBaseDeDatos,
 } from "../../config/base-de-datos";
 
-let servidor: MongoMemoryServer;
+let servidor: MongoMemoryServer | undefined;
 
 export async function iniciarBaseEnMemoria() {
   servidor = await MongoMemoryServer.create();
@@ -19,5 +19,5 @@ export async function vaciarBaseEnMemoria() {
 
 export async function detenerBaseEnMemoria() {
   await desconectarBaseDeDatos();
-  await servidor.stop();
+  await servidor?.stop(); // si el servidor no llegó a arrancar, no hay nada que detener
 }
